@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f3e8">
+  <title>Four in a Row</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./game.js"></script>
+</head>
+<body>
+  <main class="game">
+    <header>
+      <h1>Four in a Row</h1>
+      <p>Pick a column. Line up four of your pieces to win.</p>
+    </header>
+    <div class="players" aria-label="Players">
+      <span><i class="marker human" aria-hidden="true"></i>You</span>
+      <span><i class="marker bot" aria-hidden="true"></i>Computer</span>
+    </div>
+    <div class="play-area">
+      <p id="status" role="status"></p>
+      <div id="board" class="board" role="group" aria-label="Game board"></div>
+    </div>
+    <button id="new-game" class="new-game" type="button">New Game</button>
+  </main>
+</body>
+</html>

@@ -1,0 +1,133 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, sans-serif;
+  color: #202c24;
+  background: #f7f3e8;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; }
+
+.game {
+  width: min(100% - 24px, 480px);
+  margin: clamp(24px, 7vh, 72px) auto 28px;
+}
+
+h1 {
+  margin: 0;
+  font-family: Georgia, serif;
+  font-size: clamp(2.5rem, 10vw, 4.25rem);
+  line-height: 1;
+  letter-spacing: -.06em;
+}
+
+header p { margin: 12px 0 20px; }
+
+.players {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.players span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.marker {
+  display: inline-grid;
+  width: 20px;
+  aspect-ratio: 1;
+}
+
+.play-area { margin-block: 18px; }
+
+#status {
+  min-height: 1.5em;
+  margin: 0 0 8px;
+  font-weight: 700;
+}
+
+.board {
+  --gap: clamp(3px, 1.4vw, 8px);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: var(--gap);
+  border-radius: 16px;
+  background: #263d33;
+}
+
+.column {
+  display: grid;
+  min-width: 0;
+  gap: var(--gap);
+  padding: 0;
+  border: 0;
+  border-radius: 100px;
+  background: transparent;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+.column[aria-disabled="true"] { cursor: default; }
+
+.column:focus-visible,
+.new-game:focus-visible {
+  outline: 3px solid #316cbc;
+  outline-offset: 3px;
+}
+
+.column:focus-visible { outline-color: #fff; }
+
+@media (hover: hover) {
+  .column:not([aria-disabled="true"]):hover .empty {
+    background: #d3dfd4;
+  }
+}
+
+.slot,
+.marker {
+  position: relative;
+  border-radius: 50%;
+}
+
+.slot {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+}
+
+.empty { background: #172a23; }
+
+.human { background: #f0c45d; }
+
+.bot { background: #d97162; }
+
+.bot::after {
+  position: absolute;
+  inset: 31%;
+  border: 2px solid #592a24;
+  border-radius: 50%;
+  content: "";
+}
+
+.winning {
+  outline: 3px solid #fff;
+  outline-offset: -4px;
+}
+
+.new-game {
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 1px solid #263d33;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
