@@ -18,8 +18,10 @@ export function legalColumns(match) {
   return match.board[0].flatMap((cell, column) => cell === null ? [column] : []);
 }
 
-function winningLine(board, row, column, player) {
-  for (const [vertical, horizontal] of [[0, 1], [1, 0], [1, 1], [1, -1]]) {
+export const DIRECTIONS = [[0, 1], [1, 0], [1, 1], [1, -1]];
+
+export function winningLine(board, row, column, player) {
+  for (const [vertical, horizontal] of DIRECTIONS) {
     const line = [[row, column]];
     for (const direction of [-1, 1]) {
       let nextRow = row + vertical * direction;

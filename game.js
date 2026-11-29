@@ -1,20 +1,29 @@
-import { BOT, COLUMNS, HUMAN, ROWS, drop, legalColumns, newMatch, restoreMatch } from "./rules.js";
+import { BOT, COLUMNS, HUMAN, ROWS, drop, newMatch, restoreMatch } from "./rules.js";
+import { DEFAULT_DIFFICULTY, DIFFICULTIES, chooseBotMove } from "./bot.js";
 
 const SAVE_KEY = "four-in-a-row:match:v1";
 const board = document.querySelector("#board");
 const status = document.querySelector("#status");
 const newGame = document.querySelector("#new-game");
+const difficultyPicker = document.querySelector("#difficulty");
 
 function loadMatch() {
   try {
-    return restoreMatch(JSON.parse(localStorage.getItem(SAVE_KEY)));
+    const saved = JSON.parse(localStorage.getItem(SAVE_KEY));
+    return {
+      match: restoreMatch(Array.isArray(saved) ? saved : saved?.moves),
+      difficulty: DIFFICULTIES.includes(saved?.difficulty) ? saved.difficulty : DEFAULT_DIFFICULTY,
+    };
   } catch {
-    return newMatch();
+    return { match: newMatch(), difficulty: DEFAULT_DIFFICULTY };
   }
 }
 
-let match = loadMatch();
+let { match, difficulty } = loadMatch();
+difficultyPicker.value = difficulty;
+
 let botTimer;
+let botWorker;
 
 const columns = Array.from({ length: COLUMNS }, (_, column) => {
   const button = document.createElement("button");
@@ -62,7 +71,7 @@ function render() {
 
 function update() {
   try {
-    localStorage.setItem(SAVE_KEY, JSON.stringify(match.moves));
+    localStorage.setItem(SAVE_KEY, JSON.stringify({ moves: match.moves, difficulty }));
   } catch {
     // The game remains playable when storage is unavailable.
   }
@@ -70,18 +79,38 @@ function update() {
   scheduleBot();
 }
 
-function chooseBotMove(currentMatch) {
-  const available = legalColumns(currentMatch);
-  return available[Math.floor(Math.random() * available.length)];
-}
-
 function scheduleBot() {
   clearTimeout(botTimer);
+  botWorker?.terminate();
+  botWorker = undefined;
   if (match.result || match.turn !== BOT) return;
-  botTimer = setTimeout(() => {
-    if (drop(match, chooseBotMove(match))) update();
-  }, 300);
+  botTimer = setTimeout(startBot, 180);
 }
+
+function startBot() {
+  let worker;
+  try {
+    worker = new Worker(new URL("./bot-worker.js", import.meta.url), { type: "module" });
+  } catch {
+    if (drop(match, chooseBotMove(match, difficulty, 0))) update();
+    return;
+  }
+
+  botWorker = worker;
+  const finish = (column) => {
+    if (botWorker !== worker) return;
+    if (drop(match, column) || drop(match, chooseBotMove(match, difficulty, 0))) update();
+  };
+  worker.onmessage = ({ data }) => finish(data);
+  worker.onerror = () => finish();
+  botTimer = setTimeout(finish, 1500);
+  worker.postMessage({ match, difficulty });
+}
+
+difficultyPicker.addEventListener("change", () => {
+  difficulty = difficultyPicker.value;
+  update();
+});
 
 newGame.addEventListener("click", () => {
   match = newMatch();

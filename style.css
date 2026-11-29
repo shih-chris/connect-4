@@ -76,6 +76,7 @@ header p { margin: 12px 0 20px; }
 .column[aria-disabled="true"] { cursor: default; }
 
 .column:focus-visible,
+.controls select:focus-visible,
 .new-game:focus-visible {
   outline: 3px solid #316cbc;
   outline-offset: 3px;
@@ -120,6 +121,14 @@ header p { margin: 12px 0 20px; }
   outline-offset: -4px;
 }
 
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.controls select,
 .new-game {
   min-height: 44px;
   padding: 8px 16px;
@@ -131,3 +140,5 @@ header p { margin: 12px 0 20px; }
   font-weight: 700;
   cursor: pointer;
 }
+
+.new-game { margin-inline-start: auto; }
