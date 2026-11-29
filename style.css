@@ -1,8 +1,47 @@
+@font-face {
+  font-family: "Hack Nerd Font";
+  src: url("./fonts/HackNerdFont-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Hack Nerd Font";
+  src: url("./fonts/HackNerdFont-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
-  color-scheme: light;
-  font-family: system-ui, sans-serif;
-  color: #202c24;
-  background: #f7f3e8;
+  --base: #24273a;
+  --mantle: #1e2030;
+  --crust: #181926;
+  --surface: #363a4f;
+  --surface-hover: #494d64;
+  --overlay: #8087a2;
+  --text: #cad3f5;
+  --subtext: #b8c0e0;
+  --mauve: #c6a0f6;
+  --blue: #8aadf4;
+  --teal: #8bd5ca;
+  --rosewater: #f4dbd6;
+  --flamingo: #f0c6c6;
+  --pink: #f5bde6;
+  --red: #ed8796;
+  --maroon: #ee99a0;
+  --peach: #f5a97f;
+  --yellow: #eed49f;
+  --green: #a6da95;
+  --sky: #91d7e3;
+  --sapphire: #7dc4e4;
+  --lavender: #b7bdf8;
+  --human-piece: var(--rosewater);
+  --bot-piece: var(--red);
+
+  color-scheme: dark;
+  font-family: "Hack Nerd Font", ui-monospace, monospace;
+  color: var(--text);
+  background: var(--base);
   font-synthesis: none;
 }
 
@@ -17,13 +56,16 @@ body { margin: 0; }
 
 h1 {
   margin: 0;
-  font-family: Georgia, serif;
-  font-size: clamp(2.5rem, 10vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -.06em;
+  color: var(--mauve);
+  font-size: clamp(2rem, 11vw, 3.5rem);
+  line-height: 1.1;
 }
 
-header p { margin: 12px 0 20px; }
+header p {
+  margin: 12px 0 20px;
+  color: var(--subtext);
+  line-height: 1.5;
+}
 
 .players {
   display: flex;
@@ -58,7 +100,8 @@ header p { margin: 12px 0 20px; }
   gap: var(--gap);
   padding: var(--gap);
   border-radius: 16px;
-  background: #263d33;
+  background: var(--surface);
+  box-shadow: 0 5px 0 var(--crust);
 }
 
 .column {
@@ -77,16 +120,17 @@ header p { margin: 12px 0 20px; }
 
 .column:focus-visible,
 .controls select:focus-visible,
-.new-game:focus-visible {
-  outline: 3px solid #316cbc;
+.new-game:focus-visible,
+.piece-colors :is(summary, button):focus-visible {
+  outline: 3px solid var(--blue);
   outline-offset: 3px;
 }
 
-.column:focus-visible { outline-color: #fff; }
+.column:focus-visible { outline-offset: 0; }
 
 @media (hover: hover) {
   .column:not([aria-disabled="true"]):hover .empty {
-    background: #d3dfd4;
+    background: var(--surface-hover);
   }
 }
 
@@ -102,22 +146,30 @@ header p { margin: 12px 0 20px; }
   aspect-ratio: 1;
 }
 
-.empty { background: #172a23; }
+.empty { background: var(--crust); }
 
-.human { background: #f0c45d; }
+.human { background: var(--human-piece); }
 
-.bot { background: #d97162; }
+.bot { background: var(--bot-piece); }
 
-.bot::after {
+:is(.human, .bot)::after {
   position: absolute;
   inset: 31%;
-  border: 2px solid #592a24;
-  border-radius: 50%;
   content: "";
 }
 
+.human::after {
+  --stroke: transparent calc(50% - 1px), var(--crust) 0 calc(50% + 1px), transparent 0;
+  background: linear-gradient(45deg, var(--stroke)), linear-gradient(-45deg, var(--stroke));
+}
+
+.bot::after {
+  border: 2px solid var(--crust);
+  border-radius: 50%;
+}
+
 .winning {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--crust);
   outline-offset: -4px;
 }
 
@@ -129,16 +181,70 @@ header p { margin: 12px 0 20px; }
 }
 
 .controls select,
-.new-game {
+.new-game,
+.piece-colors button {
   min-height: 44px;
   padding: 8px 16px;
-  border: 1px solid #263d33;
+  border: 1px solid var(--overlay);
   border-radius: 8px;
-  background: transparent;
+  background: var(--mantle);
   color: inherit;
   font: inherit;
   font-weight: 700;
   cursor: pointer;
 }
 
-.new-game { margin-inline-start: auto; }
+.new-game {
+  margin-inline-start: auto;
+  border-color: var(--blue);
+  background: var(--blue);
+  color: var(--crust);
+}
+
+.piece-colors { margin-top: 12px; }
+
+.piece-colors summary {
+  width: fit-content;
+  padding-block: 12px;
+  color: var(--subtext);
+  cursor: pointer;
+}
+
+.piece-sides {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#piece-color-pair {
+  margin: 12px 0 8px;
+  color: var(--subtext);
+  font-size: .875rem;
+}
+
+#piece-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
+  gap: 8px;
+}
+
+#piece-swatches button {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding-inline: 6px;
+  font-size: .8125rem;
+  font-weight: 400;
+}
+
+.piece-swatch {
+  flex: 0 0 12px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.piece-colors button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--surface);
+}

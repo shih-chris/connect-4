@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3e8">
+  <meta name="theme-color" content="#24273a">
   <title>Four in a Row</title>
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./game.js"></script>
+  <script type="module" src="./piece-colors.js"></script>
 </head>
 <body>
   <main class="game">
@@ -31,6 +32,15 @@
       </select>
       <button id="new-game" class="new-game" type="button">New Game</button>
     </div>
+    <details class="piece-colors">
+      <summary>Piece colors</summary>
+      <div class="piece-sides" role="group" aria-label="Pieces to recolor">
+        <button type="button" data-side="human" aria-pressed="true">You</button>
+        <button type="button" data-side="bot" aria-pressed="false">Computer</button>
+      </div>
+      <p id="piece-color-pair" role="status"></p>
+      <div id="piece-swatches" role="group" aria-label="Macchiato colors"></div>
+    </details>
   </main>
 </body>
 </html>
