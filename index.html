@@ -36,7 +36,19 @@
       </div>
       <button class="game-action" type="submit">Start Game</button>
     </form>
-    <button id="new-game" class="game-action" type="button" hidden>New Game</button>
+    <div id="game-actions" class="game-actions" hidden>
+      <button id="review-game" class="game-action" type="button" hidden>Review Game</button>
+      <button id="new-game" class="game-action" type="button">New Game</button>
+    </div>
+    <section id="review-panel" aria-label="Game review" hidden>
+      <p id="review-position" role="status"></p>
+      <input id="review-move" type="range" min="0" step="1" aria-label="Replay move">
+      <div class="game-actions">
+        <button id="review-previous" class="game-action" type="button">Previous</button>
+        <button id="review-next" class="game-action" type="button">Next</button>
+        <button id="review-done" class="game-action" type="button">Done</button>
+      </div>
+    </section>
     <details class="piece-colors">
       <summary>Piece colors</summary>
       <div class="piece-sides" role="group" aria-label="Pieces to recolor">

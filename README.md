@@ -6,6 +6,8 @@ A phone-friendly game for one or two local players. Before starting, set each se
 - **Medium** blocks immediate threats when possible and searches up to four moves ahead.
 - **Hard** searches deeper with a 300 ms search budget.
 
+After a win or draw, choose **Review Game** to step through the match or jump to a move with the slider.
+
 ## Run locally
 
 From the repository root, run `mise run dev` (or just `mise run`), then open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). If mise asks you to trust the project config on first use, run `mise trust`.

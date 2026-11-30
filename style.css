@@ -121,6 +121,7 @@ header p {
 .column:focus-visible,
 .player-options select:focus-visible,
 .game-action:focus-visible,
+#review-move:focus-visible,
 .piece-colors :is(summary, button):focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -173,6 +174,8 @@ header p {
   outline-offset: -4px;
 }
 
+.review-highlight { box-shadow: 0 0 0 2px var(--blue); }
+
 .player-options {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
@@ -203,6 +206,32 @@ header p {
   border-color: var(--blue);
   background: var(--blue);
   color: var(--crust);
+}
+
+.game-actions:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#review-position { margin: 0; }
+
+#review-move {
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+#review-panel .game-action:not(#review-done) {
+  border-color: var(--overlay);
+  background: var(--mantle);
+  color: var(--text);
+}
+
+#review-panel .game-action:disabled {
+  opacity: .5;
+  cursor: default;
 }
 
 .piece-colors { margin-top: 12px; }
