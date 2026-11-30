@@ -1,13 +1,17 @@
 export const ROWS = 6;
 export const COLUMNS = 7;
-export const HUMAN = "human";
-export const BOT = "bot";
+export const FIRST = "first";
+export const SECOND = "second";
+
+export function otherPlayer(player) {
+  return player === FIRST ? SECOND : FIRST;
+}
 
 export function newMatch() {
   return {
     board: Array.from({ length: ROWS }, () => Array(COLUMNS).fill(null)),
     moves: [],
-    turn: HUMAN,
+    turn: FIRST,
     winning: [],
     result: null,
   };
@@ -54,7 +58,7 @@ export function drop(match, column) {
   } else if (match.moves.length === ROWS * COLUMNS) {
     match.result = "draw";
   } else {
-    match.turn = match.turn === HUMAN ? BOT : HUMAN;
+    match.turn = otherPlayer(match.turn);
   }
   return true;
 }

@@ -16,27 +16,32 @@
       <p>Pick a column. Line up four of your pieces to win.</p>
     </header>
     <div class="players" aria-label="Players">
-      <span><i class="marker human" aria-hidden="true"></i>You</span>
-      <span><i class="marker bot" aria-hidden="true"></i>Computer</span>
+      <span><i class="marker first" aria-hidden="true"></i><span id="first-label"></span></span>
+      <span><i class="marker second" aria-hidden="true"></i><span id="second-label"></span></span>
     </div>
     <div class="play-area">
       <p id="status" role="status"></p>
       <div id="board" class="board" role="group" aria-label="Game board"></div>
     </div>
-    <div class="controls">
-      <label for="difficulty">Difficulty</label>
-      <select id="difficulty">
-        <option value="easy">Easy</option>
-        <option value="medium">Medium</option>
-        <option value="hard">Hard</option>
-      </select>
-      <button id="new-game" class="new-game" type="button">New Game</button>
-    </div>
+    <form id="player-setup" aria-label="Game setup">
+      <div class="player-options">
+        <div>
+          <label for="first-player">First player</label>
+          <select id="first-player"></select>
+        </div>
+        <div>
+          <label for="second-player">Second player</label>
+          <select id="second-player"></select>
+        </div>
+      </div>
+      <button class="game-action" type="submit">Start Game</button>
+    </form>
+    <button id="new-game" class="game-action" type="button" hidden>New Game</button>
     <details class="piece-colors">
       <summary>Piece colors</summary>
       <div class="piece-sides" role="group" aria-label="Pieces to recolor">
-        <button type="button" data-side="human" aria-pressed="true">You</button>
-        <button type="button" data-side="bot" aria-pressed="false">Computer</button>
+        <button type="button" data-side="first" aria-pressed="true">First player</button>
+        <button type="button" data-side="second" aria-pressed="false">Second player</button>
       </div>
       <p id="piece-color-pair" role="status"></p>
       <div id="piece-swatches" role="group" aria-label="Macchiato colors"></div>

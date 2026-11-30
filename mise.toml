@@ -1,0 +1,7 @@
+[tools]
+python = "3.12.13"
+
+[tasks.dev]
+alias = "default"
+description = "Serve the game locally on port 8000"
+run = "python -m http.server --bind 127.0.0.1 8000"

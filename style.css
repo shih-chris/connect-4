@@ -35,8 +35,8 @@
   --sky: #91d7e3;
   --sapphire: #7dc4e4;
   --lavender: #b7bdf8;
-  --human-piece: var(--rosewater);
-  --bot-piece: var(--red);
+  --first-piece: var(--rosewater);
+  --second-piece: var(--red);
 
   color-scheme: dark;
   font-family: "Hack Nerd Font", ui-monospace, monospace;
@@ -73,7 +73,7 @@ header p {
   gap: 12px 24px;
 }
 
-.players span {
+.players > span {
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -119,8 +119,8 @@ header p {
 .column[aria-disabled="true"] { cursor: default; }
 
 .column:focus-visible,
-.controls select:focus-visible,
-.new-game:focus-visible,
+.player-options select:focus-visible,
+.game-action:focus-visible,
 .piece-colors :is(summary, button):focus-visible {
   outline: 3px solid var(--blue);
   outline-offset: 3px;
@@ -148,22 +148,22 @@ header p {
 
 .empty { background: var(--crust); }
 
-.human { background: var(--human-piece); }
+.first { background: var(--first-piece); }
 
-.bot { background: var(--bot-piece); }
+.second { background: var(--second-piece); }
 
-:is(.human, .bot)::after {
+:is(.first, .second)::after {
   position: absolute;
   inset: 31%;
   content: "";
 }
 
-.human::after {
+.first::after {
   --stroke: transparent calc(50% - 1px), var(--crust) 0 calc(50% + 1px), transparent 0;
   background: linear-gradient(45deg, var(--stroke)), linear-gradient(-45deg, var(--stroke));
 }
 
-.bot::after {
+.second::after {
   border: 2px solid var(--crust);
   border-radius: 50%;
 }
@@ -173,15 +173,20 @@ header p {
   outline-offset: -4px;
 }
 
-.controls {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
+.player-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 156px), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
 }
 
-.controls select,
-.new-game,
+.player-options > div {
+  display: grid;
+  gap: 6px;
+}
+
+.player-options select,
+.game-action,
 .piece-colors button {
   min-height: 44px;
   padding: 8px 16px;
@@ -194,8 +199,7 @@ header p {
   cursor: pointer;
 }
 
-.new-game {
-  margin-inline-start: auto;
+.game-action {
   border-color: var(--blue);
   background: var(--blue);
   color: var(--crust);

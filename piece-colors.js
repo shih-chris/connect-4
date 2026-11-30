@@ -2,18 +2,19 @@ const COLORS = [
   "Rosewater", "Flamingo", "Pink", "Mauve", "Red", "Maroon", "Peach",
   "Yellow", "Green", "Teal", "Sky", "Sapphire", "Blue", "Lavender",
 ];
-const DEFAULT_COLORS = { human: "Rosewater", bot: "Red" };
+const DEFAULT_COLORS = { first: "Rosewater", second: "Red" };
 const STORAGE_KEY = "four-in-a-row:piece-colors";
 const sides = document.querySelectorAll(".piece-sides button");
 const swatches = document.querySelector("#piece-swatches");
 const pair = document.querySelector("#piece-color-pair");
 const selected = { ...DEFAULT_COLORS };
-let activeSide = "human";
+let activeSide = "first";
 
 try {
   const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
-  for (const side of Object.keys(selected)) {
-    if (COLORS.includes(saved?.[side])) selected[side] = saved[side];
+  for (const [seat, legacy] of [["first", "human"], ["second", "bot"]]) {
+    const color = saved?.[seat] ?? saved?.[legacy];
+    if (COLORS.includes(color)) selected[seat] = color;
   }
 } catch {
   // The default colors still work when storage is unavailable.
@@ -50,7 +51,7 @@ function render() {
   for (const { color, button } of colorButtons) {
     button.setAttribute("aria-pressed", String(color === selected[activeSide]));
   }
-  pair.textContent = `You: ${selected.human} · Computer: ${selected.bot}`;
+  pair.textContent = `First: ${selected.first} · Second: ${selected.second}`;
 }
 
 for (const button of sides) {

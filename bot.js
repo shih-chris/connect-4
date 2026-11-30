@@ -1,4 +1,4 @@
-import { BOT, COLUMNS, DIRECTIONS, HUMAN, ROWS, legalColumns, winningLine } from "./rules.js";
+import { COLUMNS, DIRECTIONS, ROWS, legalColumns, otherPlayer, winningLine } from "./rules.js";
 
 export const DEFAULT_DIFFICULTY = "easy";
 export const DIFFICULTIES = ["easy", "medium", "hard"];
@@ -50,7 +50,7 @@ function search(board, landingRows, columns, player, depth, ply, alpha, beta, em
   if (depth === 0) return { score: evaluate(board, player) };
 
   let best = { score: -Infinity };
-  const opponent = player === BOT ? HUMAN : BOT;
+  const opponent = otherPlayer(player);
   for (const column of columns) {
     const row = landingRows[column];
     if (row < 0) continue;
@@ -92,11 +92,12 @@ export function chooseBotMove(match, difficulty, budgetMs = 300) {
   const landingRows = Array.from({ length: COLUMNS }, (_, column) =>
     board.findLastIndex((row) => row[column] === null));
   const ordered = COLUMN_ORDER.filter((column) => landingRows[column] >= 0);
-  const [winningMove] = immediateWins(board, landingRows, ordered, BOT);
+  const player = match.turn;
+  const [winningMove] = immediateWins(board, landingRows, ordered, player);
   if (winningMove !== undefined) return winningMove;
   if (difficulty === "easy") return available[Math.floor(Math.random() * available.length)];
 
-  const threats = immediateWins(board, landingRows, ordered, HUMAN);
+  const threats = immediateWins(board, landingRows, ordered, otherPlayer(player));
   if (threats.length === 1) return threats[0];
 
   const deadline = performance.now() + budgetMs;
@@ -105,7 +106,7 @@ export function chooseBotMove(match, difficulty, budgetMs = 300) {
   let best = ordered[0];
   for (let depth = 1; depth <= maxDepth; depth++) {
     const columns = [best, ...ordered.filter((column) => column !== best)];
-    const result = search(board, landingRows, columns, BOT, depth, 0, -Infinity, Infinity, emptyCells, deadline);
+    const result = search(board, landingRows, columns, player, depth, 0, -Infinity, Infinity, emptyCells, deadline);
     if (result === null) break;
     best = result.column;
     if (Math.abs(result.score) >= WIN - depth) break;
